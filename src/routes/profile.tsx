@@ -50,7 +50,7 @@ function Profile() {
             </div>
           ) : (
             <>
-              <h2 className="mt-4 font-display text-2xl font-semibold">{p.name}</h2>
+              <h2 className="mt-4 font-serif text-3xl">{p.name}</h2>
               <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5"><School className="size-4" />{p.college}</span>
                 <span className="flex items-center gap-1.5"><GraduationCap className="size-4" />{p.course}</span>

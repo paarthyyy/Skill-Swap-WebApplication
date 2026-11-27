@@ -25,10 +25,10 @@ export function StatCard({ icon: Icon, label, value, hint }: { icon: LucideIcon;
   return (
     <Card className="hover-lift">
       <div className="flex items-center justify-between">
-        <span className="text-sm text-muted-foreground">{label}</span>
+        <span className="eyebrow">{label}</span>
         <span className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary"><Icon className="size-4" /></span>
       </div>
-      <div className="mt-3 font-display text-3xl font-semibold">{value}</div>
+      <div className="mt-3 font-serif text-4xl">{value}</div>
       {hint && <div className="mt-1 text-xs text-muted-foreground">{hint}</div>}
     </Card>
   );
@@ -38,7 +38,7 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
   return (
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+        <h1 className="font-serif text-4xl tracking-tight sm:text-5xl">{title}</h1>
         {subtitle && <p className="mt-2 text-muted-foreground">{subtitle}</p>}
       </div>
       {action}

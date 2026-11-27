@@ -28,7 +28,7 @@ function Messages() {
   return (
     <div className="animate-in fade-in grid h-[calc(100vh-9rem)] min-h-[520px] overflow-hidden rounded-2xl border border-border bg-card/70 duration-500 md:grid-cols-[320px_minmax(0,1fr)]">
       <aside className={cn("flex min-h-0 flex-col border-r border-border", mobileOpen && "hidden md:flex")}>
-        <div className="border-b border-border p-4"><h1 className="font-display text-xl font-semibold">Messages</h1>
+        <div className="border-b border-border p-4"><h1 className="font-serif text-3xl">Messages</h1>
           <div className="relative mt-3"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search conversations" className="w-full rounded-xl border border-input bg-secondary/50 py-2 pl-9 pr-3 text-sm outline-hidden focus:border-primary" /></div>
         </div>
         <ul className="min-h-0 flex-1 overflow-y-auto p-2">

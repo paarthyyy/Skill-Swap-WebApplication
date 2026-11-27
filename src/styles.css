@@ -66,6 +66,7 @@
   --color-warning: var(--warning);
   --color-success: var(--success);
   --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -171,5 +172,6 @@
 }
 @utility bg-gradient-brand { background-image: var(--gradient-brand); }
 @utility shadow-glow { box-shadow: var(--shadow-glow); }
-@utility text-gradient { color: var(--primary); }
+@utility text-gradient { color: var(--primary); font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+@utility eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 500; color: var(--muted-foreground); }
 @utility hover-lift { transition: transform .3s, border-color .3s, box-shadow .3s; &:hover { transform: translateY(-4px); border-color: color-mix(in oklab, var(--primary) 45%, transparent); box-shadow: 0 12px 30px -16px oklch(0.2 0.01 160 / 25%); } }
