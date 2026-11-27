@@ -32,9 +32,8 @@ export function AppNav() {
   const cls = "nav-link rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-all duration-300 hover:text-foreground active:scale-95";
   const active = { className: "bg-secondary text-foreground" };
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-5">
-      <div className={`mx-auto max-w-6xl rounded-2xl border border-border transition-all duration-500 ${scrolled ? "bg-card/85 shadow-lg backdrop-blur-xl" : "bg-card/70 backdrop-blur-md"}`}>
-      <div className={`mx-auto flex max-w-7xl transition-all duration-500 ${scrolled ? "h-14" : "h-16"} items-center justify-between px-3 sm:px-4`}>
+    <header className={`sticky top-0 z-40 border-b transition-all duration-500 ${scrolled ? "border-border bg-background/75 shadow-sm backdrop-blur-xl" : "border-transparent bg-transparent"}`}>
+      <div className={`mx-auto flex max-w-7xl transition-all duration-500 ${scrolled ? "h-14" : "h-18"} items-center justify-between px-4 sm:px-6`}>
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex">
           {links.map((l) => <Link key={l.to} to={l.to} className={cls} activeProps={active} activeOptions={{ exact: true }}>{l.label}</Link>)}
@@ -42,11 +41,10 @@ export function AppNav() {
         <button className="rounded-lg p-2 transition-transform active:scale-90 lg:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu"><span className={`block transition-transform duration-300 ${open ? "rotate-90" : ""}`}>{open ? <X /> : <Menu />}</span></button>
       </div>
       {open && (
-        <nav className="animate-in fade-in slide-in-from-top-2 stagger grid gap-1 border-t border-border px-3 py-3 lg:hidden">
+        <nav className="animate-in fade-in slide-in-from-top-2 stagger grid gap-1 border-t border-border bg-background/95 px-4 py-3 backdrop-blur-xl lg:hidden">
           {links.map((l) => <Link key={l.to} to={l.to} className={cls} activeProps={active} activeOptions={{ exact: true }} onClick={() => setOpen(false)}>{l.label}</Link>)}
         </nav>
       )}
-      </div>
     </header>
   );
 }
