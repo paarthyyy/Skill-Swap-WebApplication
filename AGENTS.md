@@ -32,4 +32,4 @@ use the editor.
 ## Project rules
 - Sample data lives in src/data/students.ts; no backend or auth yet (user request: UI first).
 - Shared UI pieces in src/components (ui-kit.tsx, StudentCard, AppNav); nav lives in __root.tsx.
-- Theme is dark-only via :root tokens in styles.css; do not add the .dark class to <html>.
+- Theme is light-only (cream background, lavender buttons, deep green accent) via :root tokens in styles.css; do not add the .dark class to <html>. Why: user picked a Wispr Flow–style look.
