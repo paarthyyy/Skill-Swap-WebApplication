@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Sample data lives in src/data/students.ts; no backend or auth yet (user request: UI first).
+- Shared UI pieces in src/components (ui-kit.tsx, StudentCard, AppNav); nav lives in __root.tsx.
+- Theme is dark-only via :root tokens in styles.css; do not add the .dark class to <html>.
