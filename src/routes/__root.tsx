@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -12,6 +13,8 @@ import { useEffect, type ReactNode } from "react";
 
 import { Toaster } from "sonner";
 import { AppNav } from "../components/AppNav";
+import { AiAssistant } from "../components/AiAssistant";
+import { AnimatedBackground, ScrollProgress, useScrollReveal } from "../components/Motion";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -123,14 +126,19 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  useScrollReveal();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <AnimatedBackground />
+      <ScrollProgress />
       <AppNav />
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+      <main key={path} className="page-enter mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
         <Outlet />
       </main>
+      <AiAssistant />
       <Toaster theme="light" position="bottom-right" richColors />
     </QueryClientProvider>
   );

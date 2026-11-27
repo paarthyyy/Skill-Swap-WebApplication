@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn("rounded-2xl border border-border bg-card/70 p-5 backdrop-blur-sm transition-all duration-300", className)}>{children}</div>;
+  return <div data-reveal className={cn("rounded-2xl border border-border bg-card/70 p-5 backdrop-blur-sm transition-all duration-300", className)}>{children}</div>;
 }
 
 export function Avatar({ name, size = "md" }: { name: string; size?: "sm" | "md" | "lg" | "xl" }) {

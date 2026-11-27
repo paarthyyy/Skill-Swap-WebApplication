@@ -33,3 +33,5 @@ use the editor.
 - Sample data lives in src/data/students.ts; no backend or auth yet (user request: UI first).
 - Shared UI pieces in src/components (ui-kit.tsx, StudentCard, AppNav); nav lives in __root.tsx.
 - Theme is light-only (cream background, lavender buttons, deep green accent) via :root tokens in styles.css; do not add the .dark class to <html>. Why: user picked a Wispr Flow–style look.
+- AI assistant "Swappy": streaming route src/routes/api/chat.ts -> src/lib/ai/*.server.ts via Lovable AI Gateway Responses; one chat, not saved. Why: no backend storage yet.
+- Motion lives in src/components/Motion.tsx + styles.css; Card has data-reveal so cards fade in on scroll. Why: one global scroll-reveal observer instead of per-page code.

@@ -35,7 +35,7 @@ function Landing() {
       </section>
 
       <section>
-        <h2 className="text-center font-serif text-4xl sm:text-5xl">How it works</h2>
+        <h2 data-reveal className="text-center font-serif text-4xl sm:text-5xl">How it works</h2>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {steps.map((s, i) => (
             <Card key={s.title} className="hover-lift p-7">
@@ -48,7 +48,7 @@ function Landing() {
       </section>
 
       <section>
-        <div className="flex items-end justify-between gap-4">
+        <div data-reveal className="flex items-end justify-between gap-4">
           <h2 className="font-serif text-4xl sm:text-5xl">Featured skills</h2>
           <Link to="/discover" className="flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline">View all <ArrowRight className="size-4" /></Link>
         </div>
