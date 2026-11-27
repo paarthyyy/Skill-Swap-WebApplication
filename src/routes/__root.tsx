@@ -134,6 +134,10 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <AnimatedBackground />
       <ScrollProgress />
+      <Link to="/credits" className="group flex items-center justify-center gap-3 bg-electric px-4 py-2.5 text-center text-sm font-medium text-background">
+        <span>Invite a friend and you both get 5 free Skill Credits.</span>
+        <span className="hidden items-center gap-1 font-semibold sm:inline-flex">Learn more <span className="transition-transform group-hover:translate-x-1">›</span></span>
+      </Link>
       <AppNav />
       <main key={path} className="page-enter mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
         <Outlet />
