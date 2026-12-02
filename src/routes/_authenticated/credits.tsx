@@ -4,9 +4,10 @@ import { toast } from "sonner";
 import { me, transactions } from "@/data/students";
 import { Card, PageHeader, StatCard, btn } from "@/components/ui-kit";
 import { cn } from "@/lib/utils";
+import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/credits")({
-  head: () => ({ meta: [{ title: "Skill Credits — Skill Swap" }, { name: "description", content: "Your Skill Credit balance and history." }] }),
+export const Route = createFileRoute("/_authenticated/credits")({
+  head: () => pageHead("Skill Credits — Skill Swap", "View your Skill Credit balance, earned credits, spending, and transaction history."),
   component: Credits,
 });
 

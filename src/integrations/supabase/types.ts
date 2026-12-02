@@ -14,7 +14,88 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          bio: string
+          college: string
+          course: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          learns: string[]
+          teaches: string[]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bio?: string
+          college?: string
+          course?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          id: string
+          learns?: string[]
+          teaches?: string[]
+          updated_at?: string
+        }
+        Update: {
+          bio?: string
+          college?: string
+          course?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          learns?: string[]
+          teaches?: string[]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          created_at: string
+          id: string
+          plan: string
+          status: string
+          trial_ends_at: string
+          trial_started_at: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          plan?: string
+          status?: string
+          trial_ends_at?: string
+          trial_started_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          plan?: string
+          status?: string
+          trial_ends_at?: string
+          trial_started_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

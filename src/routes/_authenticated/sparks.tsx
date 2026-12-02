@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { students } from "@/data/students";
 import { PageHeader } from "@/components/ui-kit";
 import { StudentCard } from "@/components/StudentCard";
+import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/sparks")({
-  head: () => ({ meta: [{ title: "Sparks — Skill Swap" }, { name: "description", content: "Students whose skills complement yours." }] }),
+export const Route = createFileRoute("/_authenticated/sparks")({
+  head: () => pageHead("Sparks — Skill Swap", "Meet students whose teaching and learning skills complement yours."),
   component: Sparks,
 });
 

@@ -5,9 +5,10 @@ import { categories, students, type Category } from "@/data/students";
 import { PageHeader } from "@/components/ui-kit";
 import { StudentCard } from "@/components/StudentCard";
 import { cn } from "@/lib/utils";
+import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/discover")({
-  head: () => ({ meta: [{ title: "Discover Skills — Skill Swap" }, { name: "description", content: "Search students by the skills they teach." }] }),
+export const Route = createFileRoute("/_authenticated/discover")({
+  head: () => pageHead("Discover Skills — Skill Swap", "Search students by skill, college, category, rating, and compatibility."),
   component: Discover,
 });
 

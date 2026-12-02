@@ -4,9 +4,10 @@ import { ArrowLeft, Search, Send } from "lucide-react";
 import { conversations as initial, getStudent, type Message } from "@/data/students";
 import { Avatar } from "@/components/ui-kit";
 import { cn } from "@/lib/utils";
+import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/messages")({
-  head: () => ({ meta: [{ title: "Messages — Skill Swap" }, { name: "description", content: "Chat with your swap partners." }] }),
+export const Route = createFileRoute("/_authenticated/messages")({
+  head: () => pageHead("Messages — Skill Swap", "Chat with your matched skill-swap partners in your private account area."),
   component: Messages,
 });
 

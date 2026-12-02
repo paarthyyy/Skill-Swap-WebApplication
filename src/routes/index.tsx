@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Compass, Handshake, Sparkles, UserPen, Code2, Palette, Music, Languages, Calculator, Dumbbell } from "lucide-react";
 import { Card, btn } from "@/components/ui-kit";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Skill Swap — Everyone has something to teach" }, { name: "description", content: "A peer-to-peer skill exchange platform for college students." }] }),
+  head: () => pageHead("Skill Swap — Everyone has something to teach", "Exchange skills with fellow college students, starting with a 7-day free trial."),
   component: Landing,
 });
 
@@ -29,9 +30,10 @@ function Landing() {
         <h1 className="mx-auto mt-6 max-w-4xl font-display text-5xl font-bold leading-tight tracking-tight sm:text-7xl">Everyone has something <span className="text-gradient">to teach.</span></h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">Skill Swap connects college students to trade knowledge one-on-one. Teach what you're great at, learn what you're curious about — no money, just credits and community.</p>
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link to="/dashboard" className={btn.primary}>Get Started <ArrowRight className="size-4" /></Link>
+          <Link to="/auth" search={{ redirect: "/dashboard" }} className={btn.primary}>Get Started <ArrowRight className="size-4" /></Link>
           <Link to="/discover" className={btn.ghost}><Compass className="size-4" /> Explore Skills</Link>
         </div>
+        <p className="mt-4 text-sm text-muted-foreground">7-day free trial · No card required · Then Plus at ₹99/month</p>
       </section>
 
       <section>

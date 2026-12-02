@@ -30,7 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Sample data lives in src/data/students.ts; no backend or auth yet (user request: UI first).
+- Sample student discovery data lives in src/data/students.ts; real account profiles and trials use Lovable Cloud. Why: demo catalog content remains separate from private user data.
+- Email/password, Google, and Lovable auth are enabled; student pages live under _authenticated and the root owns the single auth-state listener. Why: sign-in is mandatory and navigation must reflect the current session.
 - Shared UI pieces in src/components (ui-kit.tsx, StudentCard, AppNav); nav lives in __root.tsx.
 - Theme is light-only (cream background, lavender buttons, deep green accent) via :root tokens in styles.css; do not add the .dark class to <html>. Why: user picked a Wispr Flow–style look.
 - AI assistant "Swappy": streaming route src/routes/api/chat.ts -> src/lib/ai/*.server.ts via Lovable AI Gateway Responses; one chat, not saved. Why: no backend storage yet.
