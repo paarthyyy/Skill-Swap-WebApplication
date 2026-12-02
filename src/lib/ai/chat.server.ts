@@ -13,12 +13,12 @@ export async function handleChat(request: Request) {
   if (!Array.isArray(messages) || messages.length === 0 || messages.length > 60) {
     return Response.json({ error: "Invalid messages" }, { status: 400 });
   }
-  const apiKey = process.env["LOVABLE_API_KEY"];
+  const apiKey = "ollama";
   if (!apiKey) return Response.json({ error: "The assistant isn't configured yet." }, { status: 500 });
   const modelMessages = await convertToModelMessages(messages as UIMessage[]);
   return createResponsesCall(
     request,
-    { baseURL: "https://ai.gateway.lovable.dev/v1", apiKey, model: "openai/gpt-6-astra" },
+    { baseURL: "http://127.0.0.1:11434/v1", apiKey, model: "qwen2.5:3b" },
     modelMessages,
     SYSTEM,
   ).response();

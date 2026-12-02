@@ -18,7 +18,7 @@ import { AppNav } from "../components/AppNav";
 import { AiAssistant } from "../components/AiAssistant";
 import { AnimatedBackground, ScrollProgress, useScrollReveal } from "../components/Motion";
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+
 
 function NotFoundComponent() {
   return (
@@ -46,7 +46,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    console.error("Application error:", error);
   }, [error]);
 
   return (
@@ -90,12 +90,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Skill Swap — Peer-to-peer skill exchange" },
       { name: "description", content: "Swap skills with fellow college students. Teach what you know, learn what you love." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Skill Swap" },
       { property: "og:title", content: "Skill Swap — Peer-to-peer skill exchange" },
       { property: "og:description", content: "Swap skills with fellow college students. Teach what you know, learn what you love." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-          ],
+    ],
     links: [
       {
         rel: "stylesheet",
