@@ -98,7 +98,18 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      public_profiles: {
+        Row: {
+          id: string
+          full_name: string
+          college: string
+          course: string
+          bio: string
+          teaches: string[]
+          learns: string[]
+        }
+        Relationships: []
+      }
     }
     Functions: {
       [_ in never]: never
