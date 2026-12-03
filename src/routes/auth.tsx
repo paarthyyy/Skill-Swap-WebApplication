@@ -76,6 +76,7 @@ function AuthPage() {
       const { error } = await supabase.auth.signInWithOtp({
         email,
         options: {
+          emailRedirectTo: `${window.location.origin}/auth`,
           shouldCreateUser: mode === "sign-up",
           ...(mode === "sign-up"
             ? {

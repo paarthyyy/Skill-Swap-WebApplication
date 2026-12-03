@@ -1,38 +1,52 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
+﻿# Skill Swap Web Application
 
-## What Lovable manages
+## Project overview
+Skill Swap is a student-focused platform where users can discover students, share skills they can teach, and learn skills from others.
 
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
-
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `add_connector` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-<!-- LOVABLE:END -->
+## Technology stack
+- React and TypeScript
+- TanStack Start
+- Vite
+- Tailwind CSS
+- Supabase for authentication and database services
+- Ollama for locally hosted AI inference
 
 ## Project rules
-- Sample student discovery data lives in src/data/students.ts; real account profiles and trials use Lovable Cloud. Why: demo catalog content remains separate from private user data.
-- Email/password, Google, and Lovable auth are enabled; student pages live under _authenticated and the root owns the single auth-state listener. Why: sign-in is mandatory and navigation must reflect the current session.
-- Shared UI pieces in src/components (ui-kit.tsx, StudentCard, AppNav); nav lives in __root.tsx.
-- Theme is light-only (cream background, lavender buttons, deep green accent) via :root tokens in styles.css; do not add the .dark class to <html>. Why: user picked a Wispr Flow–style look.
-- AI assistant "Swappy": streaming route src/routes/api/chat.ts -> src/lib/ai/*.server.ts via Lovable AI Gateway Responses; one chat, not saved. Why: no backend storage yet.
-- Motion lives in src/components/Motion.tsx + styles.css; Card has data-reveal so cards fade in on scroll. Why: one global scroll-reveal observer instead of per-page code.
+
+### Authentication and database
+- Supabase is the authentication and database provider.
+- Keep authentication logic consistent with the existing Supabase integration.
+- User profiles and trial information belong in Supabase.
+- Preserve Row Level Security (RLS) policies and ownership checks.
+- Never expose Supabase secret or service-role keys in browser code.
+- Never commit `.env` files or other credentials.
+- Do not ask users to share passwords, tokens, or secret keys.
+
+### AI assistant
+- The AI assistant is called Swappy.
+- The chat route is `src/routes/api/chat.ts`.
+- Server-side AI logic lives in `src/lib/ai/*.server.ts`.
+- Local AI inference uses Ollama with an OpenAI-compatible API.
+- Keep AI requests and sensitive configuration on the server.
+- Do not expose the Ollama service directly to the public internet.
+
+### Generated files and dependencies
+- Do not manually edit generated files unless the relevant tool requires it.
+- Keep `package.json` and `package-lock.json` in sync when changing dependencies.
+- Avoid adding unnecessary dependencies.
+- Run the production build after significant configuration or application changes.
+
+### UI and design
+- Shared UI components live in `src/components`.
+- Shared navigation is managed through the root route and existing navigation components.
+- Preserve the existing light theme and design tokens in `styles.css`.
+- The visual style uses a cream background, lavender buttons, and deep green accents.
+- Do not introduce a dark theme unless explicitly requested.
+- Preserve existing motion and scroll-reveal behavior in `src/components/Motion.tsx` and `styles.css`.
+
+### Code quality
+- Prefer small, reusable components.
+- Use TypeScript types instead of unnecessary `any`.
+- Keep server-only code separate from browser code.
+- Handle loading, empty, and error states in user-facing features.
+- Do not remove existing functionality without checking its dependencies.
